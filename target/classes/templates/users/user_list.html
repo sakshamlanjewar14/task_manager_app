@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TaskManagerApp | User List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+</head>
+<body>
+<div th:replace="~{common/header::header}"></div>
+<div class="container">
+    <div class="row">
+        <h2 class="text-center">User List</h2>
+    </div>
+    <div class="row">
+        <!--        for success box-->
+        <div th:if="${param.success}">
+            <div class="alert alert-success alert-dismissible fade show" role="alert" id="successAlert">
+                <strong>Success</strong> Registered Users
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+        <!--        for updated box-->
+        <div th:if="${param.updated}">
+            <div class="alert alert-success alert-dismissible fade show" role="alert" id="successAlert">
+                <strong>Success</strong> Task Is Updated.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+        <table class="table">
+            <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First Name</th>
+                <th scope="col">Last Name</th>
+                <th scope="col">E-Mail</th>
+                <th scope="col">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user, userStatus : ${users}">
+                <td th:text="${userStatus.count}"></td>
+                <td th:text="${user.firstName}"></td>
+                <td th:text="${user.lastName}"></td>
+                <td th:text="${user.email}"></td>
+                <td>
+                    <a class="btn btn-info">Activate</a>
+                    <a class="btn btn-warning ">Block</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script>
+    // Automatically dismiss the success alert after 5 seconds
+    const alert = document.getElementById('successAlert');
+    if (alert) {
+        setTimeout(function () {
+            const bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        }, 5000);                                            // 5000 milliseconds = 5 seconds
+    }
+</script>
+</body>
+</html>
